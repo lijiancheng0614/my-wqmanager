@@ -1,0 +1,43 @@
+name: Daily WQ Data Sync
+
+on:
+  # 每天北京时间 15:30（UTC 07:30）拉取，WQ 数据美东 T+1 更新
+  schedule:
+    - cron: '30 7 * * *'
+  # 允许在 Actions 页面手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Fetch my WQ data
+        env:
+          WQ_USER: ${{ vars.WQ_USER || 'JL18516' }}
+        run: python3 scripts/update.py "$WQ_USER"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history.json data/history.js
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "chore: update WQ data $(date -u +%Y-%m-%d)"
+            git push
+          fi
