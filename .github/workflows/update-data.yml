@@ -10,15 +10,21 @@ on:
 permissions:
   contents: write
 
+# 避免上一次还没跑完就又触发（比如手动+定时重叠）
+concurrency:
+  group: wq-daily-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -28,6 +34,9 @@ jobs:
       - name: Fetch my WQ data
         env:
           WQ_USER: ${{ vars.WQ_USER || 'JL18516' }}
+          # 数据源偶发 522，默认重试 5 次（2/4/8/16/32s）；彻底失败时脚本会跳过而非报错
+          MAX_RETRIES: '5'
+          RETRY_BASE: '2'
         run: python3 scripts/update.py "$WQ_USER"
 
       - name: Commit data
