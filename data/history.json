@@ -1,6 +1,6 @@
 {
  "user": "JL18516",
- "updated_at": "2026-12-18T14:15:00",
+ "updated_at": "2026-12-19T13:29:12",
  "source": "wqmanager.icu",
  "history": [
   {
@@ -6608,6 +6608,24 @@
    "super_alpha_mean_self_correlation": 0.6063,
    "university": "Tsinghua University",
    "country": "CN"
+  },
+  {
+   "record_date": "2026-12-19",
+   "weight_factor": 0.7,
+   "value_factor": 0.86,
+   "daily_osmosis_rank": 0.34,
+   "combined_alpha_performance": null,
+   "combined_power_pool_alpha_performance": null,
+   "combined_selected_alpha_performance": null,
+   "combined_osmosis_performance": null,
+   "submissions_count": 457,
+   "mean_prod_correlation": 0.6578,
+   "mean_self_correlation": 0.5389,
+   "super_alpha_submissions_count": 10,
+   "super_alpha_mean_prod_correlation": 0.6921,
+   "super_alpha_mean_self_correlation": 0.5915,
+   "university": "Tsinghua University",
+   "country": "CN"
   }
  ],
  "metric_trend": [
@@ -6768,6 +6786,14 @@
    "combined_power_pool_alpha_performance": -1.47,
    "combined_selected_alpha_performance": -1.7,
    "combined_osmosis_performance": 0.37
+  },
+  {
+   "update_date": "2026-12-19",
+   "date_range": "202610",
+   "combined_alpha_performance": -0.95,
+   "combined_power_pool_alpha_performance": -1.02,
+   "combined_selected_alpha_performance": -1.82,
+   "combined_osmosis_performance": 2.43
   }
  ]
 }
